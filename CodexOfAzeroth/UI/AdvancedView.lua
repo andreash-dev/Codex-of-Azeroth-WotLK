@@ -234,5 +234,5 @@ function ui.BuildAdvanced(skins)
 
     window.advancedStatus = Label(panel, "GameFontHighlightSmall")
     window.advancedStatus:SetPoint("TOPLEFT", 12, -106)
-    window.advancedResults = widgets.Scroller(panel, "AdvancedResults", 10, -124, 806, 303)
+    window.advancedResults = widgets.Scroller(panel, "AdvancedResults", 10, -124, 806, 303, true)
 end

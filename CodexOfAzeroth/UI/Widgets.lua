@@ -135,7 +135,10 @@ function widgets.Highlight(button, selected)
 end
 
 -- A scrolling list: { scroll, body, rows, width, height }. name must be unique.
-function widgets.Scroller(parent, name, x, y, width, height)
+-- A virtual list (for long lists such as search results) only has frames for the rows in view
+-- and refills them while scrolling; thousands of hidden rows made scrolling and moving the
+-- window slow. Its rows can show any entry, so find a row by row.entryIndex, not by position.
+function widgets.Scroller(parent, name, x, y, width, height, virtual)
     local scroll = CreateFrame("ScrollFrame", journal.addonName .. name, parent, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", x, y)
     scroll:SetSize(width, height)
@@ -145,24 +148,117 @@ function widgets.Scroller(parent, name, x, y, width, height)
     local body = CreateFrame("Frame", nil, scroll)
     body:SetSize(width, height)
     scroll:SetScrollChild(body)
-    return { scroll = scroll, body = body, rows = {}, width = width, height = height }
+    local list = { scroll = scroll, body = body, rows = {}, width = width, height = height, virtual = virtual }
+    if virtual then
+        scroll:HookScript("OnVerticalScroll", function() widgets.LayoutVisibleRows(list) end)
+    end
+    return list
+end
+
+local function NewRow(list, height)
+    local row = widgets.Button(list.body, "", list.width, height - 3, nil, true)
+    list.rows[#list.rows + 1] = row
+    return row
+end
+
+local function PlaceRow(row, offset)
+    if row.rowOffset ~= offset then
+        row:SetPoint("TOPLEFT", 0, -offset)
+        row.rowOffset = offset
+    end
+end
+
+-- The row under the mouse got another entry: show the tooltip and preview of the new one.
+local function Rehover(frame)
+    local leave, enter = frame:GetScript("OnLeave"), frame:GetScript("OnEnter")
+    if leave then leave(frame) end
+    if enter then enter(frame) end
+end
+
+-- Fills the rows of a virtual list that are in view, reusing rows that left the view. redraw is
+-- set when the whole list was drawn anew, which (like before) leaves the tooltip hidden.
+function widgets.LayoutVisibleRows(list, redraw)
+    local entries, offsets, starts = list.entries, list.offsets, list.starts
+    if not entries then return end
+    local count, height = #entries, list.rowHeight
+    -- Before Blizzard's scroll bar catches up with a shorter list, the old position can lie past
+    -- its end.
+    local top = math.min(list.scroll:GetVerticalScroll() or 0, math.max(0, list.totalHeight - list.height))
+    local bottom = top + list.height
+    -- First entry whose row reaches below the top edge, found by halving.
+    local low, high = 1, count + 1
+    while low < high do
+        local middle = math.floor((low + high) / 2)
+        if offsets[middle] + height > top then high = middle else low = middle + 1 end
+    end
+    local first, last = low, low - 1
+    -- A row is in view while it, or the heading above it, starts above the bottom edge.
+    while last < count and starts[last + 1] < bottom do last = last + 1 end
+
+    local free, byIndex = {}, {}
+    for _, row in ipairs(list.rows) do
+        local index = row.entryIndex
+        if index and index >= first and index <= last then
+            byIndex[index] = row
+        else
+            row.entryIndex = nil
+            free[#free + 1] = row
+        end
+    end
+    local focus = not redraw and GetMouseFocus and GetMouseFocus()
+    local rehover
+    for index = first, last do
+        if not byIndex[index] then
+            local row = table.remove(free, 1) or NewRow(list, height)
+            row.entryIndex = index
+            list.setup(row, entries[index], index)
+            PlaceRow(row, offsets[index])
+            row:Show()
+            if focus and (focus == row or focus:GetParent() == row) then rehover = focus end
+        end
+    end
+    for _, row in ipairs(free) do row:Hide() end
+    if rehover then Rehover(rehover) end
+end
+
+-- Scrolls a virtual list so that entry index (and its heading) is at the top.
+function widgets.ScrollToEntry(list, index)
+    local scroll = list.scroll
+    local offset = list.starts and list.starts[index] or (index - 1) * (list.rowHeight or 0)
+    scroll:SetVerticalScroll(math.max(0, math.min(offset, scroll:GetVerticalScrollRange())))
+end
+
+-- A virtual list lays out every entry up front (gap(entry, index) gives the space for a heading
+-- above it) and builds rows only for the entries in view.
+local function DrawVirtualRows(list, entries, height, setup, gap)
+    local offsets, starts = {}, {}
+    local offset = 0
+    for index, entry in ipairs(entries) do
+        starts[index] = offset
+        offset = offset + (gap and gap(entry, index) or 0)
+        offsets[index] = offset
+        offset = offset + height
+    end
+    list.entries, list.offsets, list.starts = entries, offsets, starts
+    list.rowHeight, list.setup, list.totalHeight = height, setup, offset
+    list.body:SetHeight(math.max(list.height, offset))
+    list.scroll:UpdateScrollChildRect()
+    -- The entries changed, so every row gets filled again.
+    for _, row in ipairs(list.rows) do row.entryIndex = nil end
+    widgets.LayoutVisibleRows(list, true)
 end
 
 -- Shows one row per entry, reusing rows. setup(row, entry, index) fills a row and may return
--- extra space to leave above it, for a group heading.
-function widgets.DrawRows(list, entries, height, setup)
+-- extra space to leave above it, for a group heading. Virtual lists take that space from
+-- gap(entry, index) instead, since they lay out rows before filling them.
+function widgets.DrawRows(list, entries, height, setup, gap)
+    if list.virtual then return DrawVirtualRows(list, entries, height, setup, gap) end
     local offset = 0
     for index, entry in ipairs(entries) do
         local row = list.rows[index]
-        if not row then
-            row = widgets.Button(list.body, "", list.width, height - 3, nil, true)
-            list.rows[index] = row
-        end
+        if not row then row = NewRow(list, height) end
         offset = offset + (setup(row, entry, index) or 0)
-        if row.rowOffset ~= offset then
-            row:SetPoint("TOPLEFT", 0, -offset)
-            row.rowOffset = offset
-        end
+        PlaceRow(row, offset)
         offset = offset + height
         row:Show()
     end

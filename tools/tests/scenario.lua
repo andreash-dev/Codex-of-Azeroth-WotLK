@@ -25,14 +25,28 @@ local function Tooltip(row)
   if row._scripts.OnEnter then row._scripts.OnEnter(row); P("    tip", table.concat(TOOLTIP, " ~ ")) end
 end
 local W
+-- Rows in entry order. A virtual list only has rows for the entries in view, so it is scrolled to
+-- each entry in turn and put back afterwards.
+local function EachRow(list, fn)
+  if not list.virtual then
+    for i, row in ipairs(list.rows) do fn(i, row) end
+    return
+  end
+  local saved = list.scroll:GetVerticalScroll()
+  for i = 1, #(list.entries or {}) do
+    list.scroll:SetVerticalScroll(list.starts[i])
+    for _, row in ipairs(list.rows) do if row.entryIndex == i and shown(row) then fn(i, row) end end
+  end
+  list.scroll:SetVerticalScroll(saved)
+end
 local function DumpLootRows(list, withSource, tips)
-  for i, row in ipairs(list.rows) do
+  EachRow(list, function(i, row)
     if shown(row) then
       local g = (row.lootGroup and shown(row.lootGroup) and T(row.lootGroup)) or (row.favoriteGroup and shown(row.favoriteGroup) and T(row.favoriteGroup)) or ""
       P("  row", i, g, T(row.label), row.label._color, T(row.itemType), T(row.rate), withSource and row.sourceLabel and T(row.sourceLabel) or "", row.favoriteButton and tostring(row.favoriteButton.star._desat) or "", row.favoriteButton and tostring(row.favoriteButton.star._alpha) or "")
       if tips then Tooltip(row) end
     end
-  end
+  end)
 end
 local function Dump(label, tips)
   W = NAMED.CodexOfAzerothFrame
