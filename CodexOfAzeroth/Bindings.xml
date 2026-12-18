@@ -1,0 +1,5 @@
+<Bindings>
+	<Binding name="CODEXOFAZEROTH_TOGGLE" header="CODEXOFAZEROTH">
+		CodexOfAzeroth.Toggle()
+	</Binding>
+</Bindings>

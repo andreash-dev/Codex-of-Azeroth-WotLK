@@ -1,0 +1,12 @@
+## Interface: 30300
+## Title: Codex of Azeroth - Vendors
+## Notes: Emblem, PvP, reputation, crafting and set rewards for Codex of Azeroth. Loaded when a vendor category, search or favorites need them.
+## Version: 0.18.1
+## Dependencies: CodexOfAzeroth, CodexOfAzeroth_Loot
+## LoadOnDemand: 1
+
+Shared.lua
+Vendors.lua
+Crafting.lua
+Reputation.lua
+Sets.lua

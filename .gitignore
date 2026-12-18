@@ -1,0 +1,27 @@
+# Backups and old copies
+_old_*/
+*_backup*/
+backups/
+*.bak
+*.orig
+
+# Release zips are built from the folders, not committed
+*.zip
+*.tar
+
+# Saved data from the game (personal, per account and character)
+WTF/
+SavedVariables/
+
+# Generator scratch output (AtlasLoot dumps, AzerothCore snapshots, JSON)
+tools/**/*.json
+tools/**/*.pkl
+tools/**/__pycache__/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
