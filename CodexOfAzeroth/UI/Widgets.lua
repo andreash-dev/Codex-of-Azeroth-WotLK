@@ -191,7 +191,12 @@ end
 -- Blizzard's dropdown list is shared by every addon, so the changes the journal makes to it (top
 -- strata, solid background) last only while one of its menus is open.
 local dropdownWatch, listStrata, listColor
+local openMenu, closedMenu, closedAt  -- the journal menu that is open, and the one that last closed
 local function RestoreDropdownList()
+    if openMenu then
+        closedMenu, closedAt = openMenu, GetTime()
+        openMenu = nil
+    end
     if dropdownWatch then dropdownWatch:Hide() end
     if listStrata then
         DropDownList1:SetFrameStrata(listStrata)
@@ -211,7 +216,7 @@ local function WatchOutsideClicks(anchor)
         dropdownWatch:SetScript("OnUpdate", function(self)
             if not DropDownList1:IsShown() then return RestoreDropdownList() end
             local down = IsMouseButtonDown("LeftButton") or IsMouseButtonDown("RightButton")
-            if down and not MouseIsOver(DropDownList1) and not (self.anchor and MouseIsOver(self.anchor)) then
+            if down and not MouseIsOver(DropDownList1) then
                 CloseDropDownMenus()
                 RestoreDropdownList()
             end
@@ -223,8 +228,19 @@ local function WatchOutsideClicks(anchor)
 end
 
 function widgets.OpenDropdown(menu, frame, anchor)
+    -- Clicking the dropdown button again closes the menu. The press may already have closed it
+    -- (as a click outside the list, or by Blizzard or ElvUI) just before this click arrives.
+    if UIDROPDOWNMENU_OPEN_MENU == frame and DropDownList1:IsShown() then
+        CloseDropDownMenus()
+        return
+    end
+    if closedMenu == frame and closedAt and GetTime() - closedAt < .5 then
+        closedMenu = nil
+        return
+    end
     EasyMenu(menu, frame, anchor, 0, 0, "MENU")
     if UIDROPDOWNMENU_OPEN_MENU ~= frame or not DropDownList1:IsShown() then return end
+    openMenu = frame
     -- Above the journal window and everything in it (the window sits in FULLSCREEN_DIALOG).
     if not listStrata then listStrata = DropDownList1:GetFrameStrata() end
     DropDownList1:SetFrameStrata("TOOLTIP")

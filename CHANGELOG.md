@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.6 (2026-12-18)
+- Clicking a dropdown button while its list is open closes the list (ElvUI and Blizzard look).
+
 ## 0.19.5 (2026-12-18)
 - The gear icon is a bit smaller, to match the close button's red square, and lines up with it.
 
