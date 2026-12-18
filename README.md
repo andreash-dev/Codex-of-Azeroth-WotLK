@@ -15,7 +15,9 @@ drop chances and short tactics, plus emblem, PvP, reputation, crafting and set r
 - Tactics tab per boss: overview, tank/healer/damage notes and abilities with spell tooltips.
 - Vendors and collections: emblem and badge vendors, PvP by arena season, reputation rewards by
   standing, crafting by profession and tier/PvP sets by class.
-- Search and advanced search (slot, armor or weapon type, quality, level, usable only).
+- Item level on every weapon and armor row (loot, vendors, sets, search, favorites).
+- Search and advanced search (slot, armor or weapon type, quality, level, usable only; sort by
+  name, required level, quality or item level).
 - Favorites per character, with a gold glow, sound and chat line when a favorite drops or is up
   for a roll (Blizzard and ElvUI loot frames).
 - Set preview on your own character when you hover a set or an item.
@@ -45,7 +47,8 @@ Hover a set name to see your own character wearing the whole set. Click it to ke
 ![Tier 7 Death Knight set previewed on the character](docs/screenshots/set-preview.png)
 
 ### Advanced search
-Filter by category, source, slot, type, quality, name and required level.
+Filter by category, source, slot, type, quality, name and required level. Sort by name, required
+level, quality or item level (highest first).
 
 ![Advanced search](docs/screenshots/advanced-search.png)
 

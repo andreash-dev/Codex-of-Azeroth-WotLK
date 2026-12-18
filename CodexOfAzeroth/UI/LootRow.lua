@@ -11,12 +11,24 @@ ui.lootRowHeight = 39
 local nameOffset = 7
 local nameLeft = 56
 
+-- Item level for the type line: the addon's own table first, else the client's cache for gear
+-- (not shirts, tabards or heirlooms).
+local noItemLevelSlots = { INVTYPE_BODY = true, INVTYPE_TABARD = true }
+function ui.GearItemLevel(item, cachedLevel, equipSlot, quality)
+    local level = item.id > 0 and journal.ItemLevel(item.id)
+    if level then return level end
+    if cachedLevel and cachedLevel > 1 and equipSlot and equipSlot ~= "" and not noItemLevelSlots[equipSlot]
+        and quality ~= 7 and journal.ItemProfile(item.id) == nil then
+        return cachedLevel
+    end
+end
+
 -- Name, link, type line and icon. Called again on hover, when the client may have cached the item.
 local function UpdateItem(row)
     local item = row.item
-    local name, link, quality, _, minLevel, itemClass, itemSubclass, _, _, icon
+    local name, link, quality, itemLevel, minLevel, itemClass, itemSubclass, equipSlot, icon
     if item.id > 0 then
-        name, link, quality, _, minLevel, itemClass, itemSubclass, _, _, icon = GetItemInfo(item.id)
+        name, link, quality, itemLevel, minLevel, itemClass, itemSubclass, _, equipSlot, icon = GetItemInfo(item.id)
     else
         -- Enchants have no item; link and show the recipe spell instead.
         link, icon = GetSpellLink(item.spell), GetSpellTexture(item.spell)
@@ -24,6 +36,8 @@ local function UpdateItem(row)
     row.link = link
     row.label:SetText(name or item.name)
     local itemDetails = item.itemType or itemSubclass or itemClass or "Unknown type"
+    itemLevel = ui.GearItemLevel(item, itemLevel, equipSlot, quality)
+    if itemLevel then itemDetails = ("%s · |cffffffffilvl %d|r"):format(itemDetails, itemLevel) end
     local requiredLevel = item.requiredLevel or minLevel
     if requiredLevel and requiredLevel > 0 then
         -- Red above the character's level, green near it, gray well below.

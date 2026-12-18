@@ -42,3 +42,25 @@ assert(show({ category = "Reputation", section = "TBC", slot = "trinket", qualit
 show({ name = "stormrage cover" })
 local results = journal.SearchLoot("Malfurion's Cover", 6)
 for _, r in ipairs(results) do print("search", r.item.name, r.source, r.item.acquisition) end
+
+-- Item level (0.19.0): static table, "Item level" sort (highest first), and the type line.
+assert(journal.ItemLevel(40526) == 213, "Gown of the Spell-Weaver should be item level 213")
+assert(journal.ItemLevel(42943) == nil, "heirlooms have no item level")
+local byLevel = journal.AdvancedSearch({ slot = "chest", type = "cloth", sort = "itemLevel" }, 50)
+local last = math.huge
+for _, r in ipairs(byLevel) do
+    local level = journal.ItemLevel(r.item.id) or 0
+    if level > last then print("FAIL item level sort", r.item.name, level, last) end
+    last = level
+end
+print("item level sort top", byLevel[1].item.name, journal.ItemLevel(byLevel[1].item.id))
+local gear, withLevel = 0, 0
+for id, index in pairs(journal.itemProfileByID) do
+    local p = journal.itemProfiles[index]
+    if (p[1] == 2 or p[1] == 4) and p[3] ~= 0 and p[3] ~= 4 and p[3] ~= 19 then
+        gear = gear + 1
+        if journal.ItemLevel(id) then withLevel = withLevel + 1 end
+    end
+end
+print("gear with item level", withLevel, "of", gear)
+if gear - withLevel > 100 then print("FAIL many gear items without item level") end

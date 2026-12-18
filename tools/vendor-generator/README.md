@@ -49,3 +49,12 @@ item 29434, as `{npcEntry: [[item, name, [[costItem, count]], honor, arena], ...
 differs from AzerothCore, and drops rows nobody sells for badges.
 - `sh tools/tests/run_all.sh <AddOnsDir>/` runs every offline check (options, favorite loot, set preview, lazy loading,
   scenario, loot logic, reputation and sets) and prints ok/FAIL per check (0.18.1).
+
+## Item levels (0.19.0)
+
+`CodexOfAzeroth_Loot/ItemLevels.lua` holds the item level of every weapon and armor piece the journal lists
+(not shirts, tabards or heirlooms). Rerun after the loot or vendor data changes:
+
+1. `python3 items.py item_template.sql items.json` (step 2 above).
+2. `lua5.1 gearids.lua <AddOnsDir> > gearids.txt`
+3. `python3 itemlevels.py items.json gearids.txt <AddOnsDir>/CodexOfAzeroth_Loot/ItemLevels.lua`
