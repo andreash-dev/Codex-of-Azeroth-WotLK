@@ -218,18 +218,22 @@ function widgets.DropdownArrow(button)
     button.label:SetPoint("LEFT", 10, 0)
     button.label:SetPoint("RIGHT", -24, 0)
     button.label:SetJustifyH("LEFT")
-    local arrow = button:CreateTexture(nil, "ARTWORK")
-    arrow:SetPoint("RIGHT", -7, 0)
+    -- OVERLAY keeps the arrow above the button's own artwork.
+    local arrow = button:CreateTexture(nil, "OVERLAY")
     local skins, _, media = ElvUISkins()
     local elvArrow = media and media.Textures and media.Textures.ArrowUp
     if elvArrow and not button.useNativeSelection then
+        arrow:SetPoint("RIGHT", -7, 0)
         arrow:SetSize(16, 16)
         arrow:SetTexture(elvArrow)
         arrow:SetRotation(skins.ArrowRotation and skins.ArrowRotation.down or math.pi)
         arrow:SetVertexColor(1, .8, 0)
     else
-        arrow:SetSize(13, 13)
-        arrow:SetTexture("Interface\\ChatFrame\\UI-ChatIcon-ScrollDown-Up")
+        -- Blizzard's look: the gold scroll-down arrow, cropped to the arrow itself.
+        arrow:SetPoint("RIGHT", -4, 0)
+        arrow:SetSize(18, 18)
+        arrow:SetTexture("Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Up")
+        arrow:SetTexCoord(.2, .8, .22, .78)
     end
 end
 

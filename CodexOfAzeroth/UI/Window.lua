@@ -167,11 +167,19 @@ local function BuildHeader(skins)
     local options = Button(header, "", ui.headerControlHeight, ui.headerControlHeight, journal.OpenOptions)
     options:SetPoint("RIGHT", close, "LEFT", -4, 0)
     options:SetFrameLevel(close:GetFrameLevel())
-    local gear = options:CreateTexture(nil, "ARTWORK")
-    gear:SetPoint("TOPLEFT", 4, -4)
-    gear:SetPoint("BOTTOMRIGHT", -4, 4)
+    local gear = options:CreateTexture(nil, "OVERLAY")
     gear:SetTexture("Interface\\Icons\\INV_Misc_Gear_01")
     gear:SetTexCoord(.08, .92, .08, .92)
+    if options.useNativeSelection then
+        -- Blizzard's look: a small gear on the red button, like the other header buttons.
+        gear:SetSize(14, 14)
+        gear:SetPoint("CENTER", 0, 1)
+        options:HookScript("OnMouseDown", function() gear:SetPoint("CENTER", 1, 0) end)
+        options:HookScript("OnMouseUp", function() gear:SetPoint("CENTER", 0, 1) end)
+    else
+        gear:SetPoint("TOPLEFT", 4, -4)
+        gear:SetPoint("BOTTOMRIGHT", -4, 4)
+    end
     widgets.SetTooltip(options, "Options", "Window, minimap button, key binding, loot alert, map pins and set preview.")
     window.optionsButton = options
 

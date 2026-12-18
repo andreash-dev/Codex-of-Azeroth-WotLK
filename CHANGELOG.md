@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.1 (2026-12-18)
+- Blizzard look: the Options button in the journal header is now a red button with a small gear,
+  like the other header buttons, instead of a plain square icon.
+- Blizzard look: the category and character dropdowns show their arrow again.
+
 ## 0.19.0 (2026-12-18)
 - Item level on every weapon and armor row: loot lists, vendors, sets, search, favorites and
   advanced search, e.g. "Cloth · ilvl 213 · Req. 80". Shirts, tabards and heirlooms show none.
