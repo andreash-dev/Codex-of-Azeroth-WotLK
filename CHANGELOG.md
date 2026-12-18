@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.5 (2026-12-18)
+- The gear icon is a bit smaller, to match the close button's red square, and lines up with it.
+
 ## 0.19.4 (2026-12-18)
 - The gear icon is the same size as the close button and lines up with it.
 
