@@ -64,3 +64,9 @@ for id, index in pairs(journal.itemProfileByID) do
 end
 print("gear with item level", withLevel, "of", gear)
 if gear - withLevel > 100 then print("FAIL many gear items without item level") end
+-- Item level colors (0.19.0): gray below 180, white 180, green 200, orange 245, red from 264.
+local ui = journal.ui
+for level, color in pairs({ [150] = "ff9d9d9d", [187] = "ffffffff", [200] = "ff1eff00", [213] = "ff0070dd",
+    [232] = "ffa335ee", [245] = "ffff9a2e", [258] = "ffff6a1a", [277] = "ffff3030" }) do
+    if ui.ItemLevelColor(level) ~= color then print("FAIL item level color", level, ui.ItemLevelColor(level)) end
+end

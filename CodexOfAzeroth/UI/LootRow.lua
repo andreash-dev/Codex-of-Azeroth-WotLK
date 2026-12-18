@@ -23,6 +23,23 @@ function ui.GearItemLevel(item, cachedLevel, equipSlot, quality)
     end
 end
 
+-- Item level color, from gray for old gear to red for the best (lowest item level of each step).
+local itemLevelColors = {
+    { 264, "ffff3030" }, -- red: ICC 25 heroic, Ruby Sanctum heroic
+    { 251, "ffff6a1a" }, -- red-orange: ICC 10 heroic / 25, T10
+    { 239, "ffff9a2e" }, -- orange: ToC 25, ICC 10, T9.5
+    { 226, "ffa335ee" }, -- purple: Ulduar 25, ToC 10, T9
+    { 213, "ff0070dd" }, -- blue: Naxx 25, Ulduar 10, T7.5/T8
+    { 200, "ff1eff00" }, -- green: Naxx 10, heroic dungeons, T7
+    { 180, "ffffffff" }, -- white: Wrath dungeons and quests
+    { 0, "ff9d9d9d" },   -- gray: older gear
+}
+function ui.ItemLevelColor(level)
+    for _, step in ipairs(itemLevelColors) do
+        if level >= step[1] then return step[2] end
+    end
+end
+
 -- Name, link, type line and icon. Called again on hover, when the client may have cached the item.
 local function UpdateItem(row)
     local item = row.item
@@ -37,7 +54,9 @@ local function UpdateItem(row)
     row.label:SetText(name or item.name)
     local itemDetails = item.itemType or itemSubclass or itemClass or "Unknown type"
     itemLevel = ui.GearItemLevel(item, itemLevel, equipSlot, quality)
-    if itemLevel then itemDetails = ("%s · |cffffffffilvl %d|r"):format(itemDetails, itemLevel) end
+    if itemLevel then
+        itemDetails = ("%s · |c%silvl %d|r"):format(itemDetails, ui.ItemLevelColor(itemLevel), itemLevel)
+    end
     local requiredLevel = item.requiredLevel or minLevel
     if requiredLevel and requiredLevel > 0 then
         -- Red above the character's level, green near it, gray well below.
