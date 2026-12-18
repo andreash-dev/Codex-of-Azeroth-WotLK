@@ -8,8 +8,6 @@ A dungeon and loot journal for World of Warcraft 3.3.5a (Wrath of the Lich King,
 such as Warmane). Browse every Classic, Burning Crusade and Wrath instance boss by boss, with loot,
 drop chances and short tactics, plus emblem, PvP, reputation, crafting and set rewards.
 
-<!-- Screenshot: docs/screenshot.png -->
-
 ## Features
 
 - Instance journal: all dungeons and raids by expansion, bosses with portraits, loot per difficulty
@@ -25,6 +23,41 @@ drop chances and short tactics, plus emblem, PvP, reputation, crafting and set r
 - Saved instance lockouts for all your characters.
 - Options in Esc > Interface > AddOns, minimap button and key binding. Uses ElvUI's look when ElvUI
   is loaded.
+
+## Screenshots
+
+*All screenshots show the ElvUI look. Without ElvUI the addon uses Blizzard's default style.*
+
+### Boss tactics
+Each boss has an overview and notes for tanks, healers and damage dealers.
+
+![Tactics overview for The Lich King](docs/screenshots/tactics-overview.png)
+
+### Abilities with spell tooltips
+Every ability is tagged by role and danger. Hover it for the game's own spell tooltip, or
+shift-click it to link the spell in chat.
+
+![Lich King abilities with a spell tooltip](docs/screenshots/tactics-abilities.png)
+
+### Set preview on your character
+Hover a set name to see your own character wearing the whole set. Click it to keep the preview open.
+
+![Tier 7 Death Knight set previewed on the character](docs/screenshots/set-preview.png)
+
+### Advanced search
+Filter by category, source, slot, type, quality, name and required level.
+
+![Advanced search](docs/screenshots/advanced-search.png)
+
+### Favorites
+Star items to collect them per character, grouped by where they drop.
+
+![Favorites](docs/screenshots/favorites.png)
+
+### Lockouts
+Saved raids and dungeons, with the time left until each one resets.
+
+![Lockouts](docs/screenshots/lockouts.png)
 
 ## Install
 
