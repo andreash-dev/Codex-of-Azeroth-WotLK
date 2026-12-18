@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.3 (2026-12-18)
+- The Options button in the journal header is just the gear icon, with a hover highlight; no
+  button frame behind it (ElvUI's look adds ElvUI's thin icon border).
+- Blizzard look: the dropdown arrow sits centered on the button.
+
 ## 0.19.2 (2026-12-18)
 - Dropdown lists (category, character, slot, advanced search) open above everything in the
   journal, with a solid background, and close as soon as you click outside them.

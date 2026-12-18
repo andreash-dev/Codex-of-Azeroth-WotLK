@@ -273,7 +273,7 @@ function widgets.DropdownArrow(button)
         arrow:SetVertexColor(1, .8, 0)
     else
         -- Blizzard's look: the gold arrow Blizzard's menus use for submenus, turned to point down.
-        arrow:SetPoint("RIGHT", -8, 0)
+        arrow:SetPoint("RIGHT", -8, -1)
         arrow:SetSize(14, 14)
         arrow:SetTexture("Interface\\ChatFrame\\ChatFrameExpandArrow")
         arrow:SetTexCoord(0, 1, 1, 1, 0, 0, 1, 0)
