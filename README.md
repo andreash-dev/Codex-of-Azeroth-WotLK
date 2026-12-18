@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" alt="Codex of Azeroth icon" width="128" height="128">
+  <img src="docs/icon.png" alt="Codex of Azeroth icon" width="160" height="160">
 </p>
 
 <h1 align="center">Codex of Azeroth</h1>
