@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.7 (2026-12-18)
+- ElvUI look: the window's see-through edge now runs across the top too; the header bar is inset
+  like the panels below it.
+
 ## 0.19.6 (2026-12-18)
 - Clicking a dropdown button while its list is open closes the list (ElvUI and Blizzard look).
 

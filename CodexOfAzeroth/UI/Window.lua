@@ -133,9 +133,12 @@ end
 local function BuildHeader(skins)
     local window = ui.window
     local header = CreateFrame("Frame", nil, window)
-    header:SetPoint("TOPLEFT", 1, -1)
-    header:SetPoint("TOPRIGHT", -1, -1)
-    header:SetHeight(48)
+    -- ElvUI's look: inset like the panels below it, so the window's see-through edge runs all
+    -- the way round, across the top too. The header still ends where the panels start (-49).
+    local inset = skins and header.SetTemplate and 7 or 1
+    header:SetPoint("TOPLEFT", inset, -inset)
+    header:SetPoint("TOPRIGHT", -inset, -inset)
+    header:SetHeight(49 - inset)
     if skins and header.SetTemplate then
         header:SetTemplate(nil, nil, true)
         header:SetBackdropColor(unpack(widgets.stockBackdrop))
@@ -150,7 +153,7 @@ local function BuildHeader(skins)
     end)
 
     window.favoritesTab = Button(header, "Favorites", 66, ui.headerControlHeight, ui.ToggleFavorites)
-    window.favoritesTab:SetPoint("LEFT", 14, 0)
+    window.favoritesTab:SetPoint("LEFT", 15 - inset, 0)
     window.lockoutsTab = Button(header, "Lockouts", 67, ui.headerControlHeight, ui.ToggleLockouts)
     window.lockoutsTab:SetPoint("LEFT", window.favoritesTab, "RIGHT", ui.headerTabGap, 0)
 
