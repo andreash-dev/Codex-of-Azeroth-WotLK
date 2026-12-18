@@ -10,6 +10,13 @@ function journal.ItemProfile(itemID)
     return profiles and byID and profiles[byID[itemID]]
 end
 
+-- Item level of a weapon or armor piece from the static table in the loot data (ItemLevels.lua),
+-- so it shows for items the client has not cached yet. Nil for other items and heirlooms.
+function journal.ItemLevel(itemID)
+    local levels = journal.itemLevels
+    return levels and levels[itemID]
+end
+
 local armorTypes = {
     "Cloth", "Leather", "Mail", "Plate",
     [6] = "Shield", [7] = "Libram", [8] = "Idol", [9] = "Totem", [10] = "Sigil",

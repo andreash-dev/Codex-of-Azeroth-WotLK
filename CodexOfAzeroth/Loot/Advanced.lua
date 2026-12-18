@@ -133,6 +133,7 @@ journal.advancedSorts = {
     { label = "Name", value = "name" },
     { label = "Required level", value = "level" },
     { label = "Quality", value = "quality" },
+    { label = "Item level", value = "itemLevel" },
 }
 
 local function Contains(list, value)
@@ -173,11 +174,12 @@ local function MatchesFilters(filters, instance, name, item, nameWords)
     return true
 end
 
--- Sort keys per index position: name, required level, quality (best first).
+-- Sort keys per index position: name, required level, quality and item level (best first).
 local sortKeys = {
     name = function(data, Summary, n) return data.names[n] end,
     level = function(data, Summary, n) return Summary(n).requiredLevel or 0 end,
     quality = function(data, Summary, n) return -(ItemQuality(Summary(n)) or 0) end,
+    itemLevel = function(data, Summary, n) return -(journal.ItemLevel(Summary(n).id) or 0) end,
 }
 
 -- filters: category, section, slot, type, quality, minLevel, maxLevel, name, sort.
