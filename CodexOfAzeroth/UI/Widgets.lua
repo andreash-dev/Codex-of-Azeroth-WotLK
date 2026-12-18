@@ -188,11 +188,54 @@ function widgets.RowHeading(row, field, text, x, y)
     heading:Show()
 end
 
+-- Blizzard's dropdown list is shared by every addon, so the changes the journal makes to it (top
+-- strata, solid background) last only while one of its menus is open.
+local dropdownWatch, listStrata, listColor
+local function RestoreDropdownList()
+    if dropdownWatch then dropdownWatch:Hide() end
+    if listStrata then
+        DropDownList1:SetFrameStrata(listStrata)
+        listStrata = nil
+    end
+    local backdrop = _G.DropDownList1MenuBackdrop
+    if listColor and backdrop then backdrop:SetBackdropColor(unpack(listColor)) end
+    listColor = nil
+end
+
+-- Closes the menu as soon as a mouse button goes down outside it. Without this the list stays
+-- open behind the journal until Blizzard's timer hides it a few seconds later.
+local function WatchOutsideClicks(anchor)
+    if not IsMouseButtonDown or not MouseIsOver then return end
+    if not dropdownWatch then
+        dropdownWatch = CreateFrame("Frame")
+        dropdownWatch:SetScript("OnUpdate", function(self)
+            if not DropDownList1:IsShown() then return RestoreDropdownList() end
+            local down = IsMouseButtonDown("LeftButton") or IsMouseButtonDown("RightButton")
+            if down and not MouseIsOver(DropDownList1) and not (self.anchor and MouseIsOver(self.anchor)) then
+                CloseDropDownMenus()
+                RestoreDropdownList()
+            end
+        end)
+        DropDownList1:HookScript("OnHide", RestoreDropdownList)
+    end
+    dropdownWatch.anchor = anchor
+    dropdownWatch:Show()
+end
+
 function widgets.OpenDropdown(menu, frame, anchor)
     EasyMenu(menu, frame, anchor, 0, 0, "MENU")
-    if UIDROPDOWNMENU_OPEN_MENU == frame and DropDownList1:IsShown() then
-        DropDownList1:Raise()
+    if UIDROPDOWNMENU_OPEN_MENU ~= frame or not DropDownList1:IsShown() then return end
+    -- Above the journal window and everything in it (the window sits in FULLSCREEN_DIALOG).
+    if not listStrata then listStrata = DropDownList1:GetFrameStrata() end
+    DropDownList1:SetFrameStrata("TOOLTIP")
+    DropDownList1:Raise()
+    -- Blizzard's menu background is see-through; make it solid so rows behind don't show.
+    local backdrop = _G.DropDownList1MenuBackdrop
+    if backdrop and backdrop.GetBackdropColor and not ElvUISkins() then
+        if not listColor then listColor = { backdrop:GetBackdropColor() } end
+        backdrop:SetBackdropColor(.06, .06, .08, 1)
     end
+    WatchOutsideClicks(anchor)
 end
 
 -- Dropdown menu entries from { label, value, isTitle } options; pick(value) runs on a click.
@@ -229,11 +272,12 @@ function widgets.DropdownArrow(button)
         arrow:SetRotation(skins.ArrowRotation and skins.ArrowRotation.down or math.pi)
         arrow:SetVertexColor(1, .8, 0)
     else
-        -- Blizzard's look: the gold scroll-down arrow, cropped to the arrow itself.
-        arrow:SetPoint("RIGHT", -4, 0)
-        arrow:SetSize(18, 18)
-        arrow:SetTexture("Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Up")
-        arrow:SetTexCoord(.2, .8, .22, .78)
+        -- Blizzard's look: the gold arrow Blizzard's menus use for submenus, turned to point down.
+        arrow:SetPoint("RIGHT", -8, 0)
+        arrow:SetSize(14, 14)
+        arrow:SetTexture("Interface\\ChatFrame\\ChatFrameExpandArrow")
+        arrow:SetTexCoord(0, 1, 1, 1, 0, 0, 1, 0)
+        arrow:SetVertexColor(1, .82, 0)
     end
 end
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.2 (2026-12-18)
+- Dropdown lists (category, character, slot, advanced search) open above everything in the
+  journal, with a solid background, and close as soon as you click outside them.
+- Blizzard look: the dropdown arrow is a plain gold arrow.
+
 ## 0.19.1 (2026-12-18)
 - Blizzard look: the Options button in the journal header is now a red button with a small gear,
   like the other header buttons, instead of a plain square icon.
