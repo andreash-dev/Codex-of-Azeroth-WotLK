@@ -1,0 +1,13 @@
+## Interface: 30300
+## Title: Codex of Azeroth - Loot
+## Notes: Dungeon and raid loot, drop rates and boss tactics for Codex of Azeroth. Loaded when the journal opens.
+## Version: 0.18.1
+## Dependencies: CodexOfAzeroth
+## LoadOnDemand: 1
+
+Shared.lua
+LootData.lua
+DropRates.lua
+TacticsData.lua
+TacticsTBC.lua
+TacticsClassic.lua
