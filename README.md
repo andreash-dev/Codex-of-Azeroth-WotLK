@@ -1,4 +1,8 @@
-# Codex of Azeroth
+<p align="center">
+  <img src="docs/icon.png" alt="Codex of Azeroth icon" width="128" height="128">
+</p>
+
+<h1 align="center">Codex of Azeroth</h1>
 
 A dungeon and loot journal for World of Warcraft 3.3.5a (Wrath of the Lich King, private servers
 such as Warmane). Browse every Classic, Burning Crusade and Wrath instance boss by boss, with loot,
