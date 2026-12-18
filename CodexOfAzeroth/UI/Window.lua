@@ -165,8 +165,9 @@ local function BuildHeader(skins)
 
     -- Opens Esc > Interface > AddOns > Codex of Azeroth: just the gear icon, no button behind it.
     local options = CreateFrame("Button", nil, header)
-    options:SetSize(22, 22)
-    options:SetPoint("RIGHT", close, "LEFT", -4, 0)
+    -- The same size as the close button's red square, and centered on the same line.
+    options:SetSize(18, 18)
+    options:SetPoint("CENTER", close, "CENTER", -25, -1)
     options:SetFrameLevel(close:GetFrameLevel())
     local gear = options:CreateTexture(nil, "ARTWORK")
     gear:SetAllPoints(options)

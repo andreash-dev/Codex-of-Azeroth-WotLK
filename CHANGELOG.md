@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.4 (2026-12-18)
+- The gear icon is the same size as the close button and lines up with it.
+
 ## 0.19.3 (2026-12-18)
 - The Options button in the journal header is just the gear icon, with a hover highlight; no
   button frame behind it (ElvUI's look adds ElvUI's thin icon border).
