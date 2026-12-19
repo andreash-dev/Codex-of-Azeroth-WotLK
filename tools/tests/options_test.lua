@@ -28,6 +28,8 @@ function CreateFrame(kind, name, parent, template)
   if name and template == "UIDropDownMenuTemplate" then FakeNew("Button", name .. "Button") end
   return f
 end
+function IsMouseButtonDown() return false end
+function MouseIsOver() return false end
 SOUNDS, CHAT = {}, {}
 function PlaySoundFile(path) SOUNDS[#SOUNDS + 1] = path end
 function PlaySound() end
@@ -187,6 +189,23 @@ bind:Click(); bind._scripts.OnKeyDown(bind, "ESCAPE")
 check(BINDINGS.K and bind._text == "K", "Esc cancels")
 bind._scripts.OnClick(bind, "RightButton")
 check(next(BINDINGS) == nil and bind._text == "Not bound", "right-click clears the binding")
+
+-- Dropdown buttons toggle: a second click closes the menu, also when the press closed it first.
+local menuFrame = journal.ui.window.characterMenu
+local widgets = journal.widgets
+widgets.OpenDropdown({ { text = "a" } }, menuFrame, UIParent)
+check(UIDROPDOWNMENU_OPEN_MENU == menuFrame and DropDownList1._shown, "dropdown opens")
+widgets.OpenDropdown({ { text = "a" } }, menuFrame, UIParent)
+check(not DropDownList1._shown, "second click on the button closes it")
+widgets.OpenDropdown({ { text = "a" } }, menuFrame, UIParent)
+check(DropDownList1._shown, "third click opens it again")
+CloseDropDownMenus(); DropDownList1._scripts.OnHide(DropDownList1)
+widgets.OpenDropdown({ { text = "a" } }, menuFrame, UIParent)
+check(not DropDownList1._shown, "click whose press already closed the menu leaves it closed")
+NOW = NOW + 1
+widgets.OpenDropdown({ { text = "a" } }, menuFrame, UIParent)
+check(DropDownList1._shown, "a later click opens it")
+CloseDropDownMenus()
 
 -- /codex config and help.
 OPENED = {}

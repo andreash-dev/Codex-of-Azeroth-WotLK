@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.19.7 (2026-12-18)
+- ElvUI look: the window's see-through edge now runs across the top too; the header bar is inset
+  like the panels below it.
+
+## 0.19.6 (2026-12-18)
+- Clicking a dropdown button while its list is open closes the list (ElvUI and Blizzard look).
+
+## 0.19.5 (2026-12-18)
+- The gear icon is a bit smaller, to match the close button's red square, and lines up with it.
+
+## 0.19.4 (2026-12-18)
+- The gear icon is the same size as the close button and lines up with it.
+
+## 0.19.3 (2026-12-18)
+- The Options button in the journal header is just the gear icon, with a hover highlight; no
+  button frame behind it (ElvUI's look adds ElvUI's thin icon border).
+- Blizzard look: the dropdown arrow sits centered on the button.
+
+## 0.19.2 (2026-12-18)
+- Dropdown lists (category, character, slot, advanced search) open above everything in the
+  journal, with a solid background, and close as soon as you click outside them.
+- Blizzard look: the dropdown arrow is a plain gold arrow.
+
+## 0.19.1 (2026-12-18)
+- Blizzard look: the Options button in the journal header is now a red button with a small gear,
+  like the other header buttons, instead of a plain square icon.
+- Blizzard look: the category and character dropdowns show their arrow again.
+
 ## 0.19.0 (2026-12-18)
 - Item level on every weapon and armor row: loot lists, vendors, sets, search, favorites and
   advanced search, e.g. "Cloth · ilvl 213 · Req. 80". Shirts, tabards and heirlooms show none.

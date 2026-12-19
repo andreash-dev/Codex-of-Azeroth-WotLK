@@ -83,8 +83,19 @@ for q = 0, 7 do ITEM_QUALITY_COLORS[q] = { r = q / 10, g = q / 10, b = q / 10 } 
 UISpecialFrames = {}
 SlashCmdList = {}
 LAST_MENU = nil
-function EasyMenu(menu, frame) LAST_MENU = menu; UIDROPDOWNMENU_OPEN_MENU = frame end
-function CloseDropDownMenus() UIDROPDOWNMENU_OPEN_MENU = nil end
+-- Like Blizzard's: picking an entry closes the list, which stays the open menu's list until then.
+DropDownList1._shown = false
+function EasyMenu(menu, frame)
+  for _, entry in ipairs(menu) do
+    local func = entry.func
+    if func and not entry.wrapped then
+      entry.func = function(...) CloseDropDownMenus(); return func(...) end
+      entry.wrapped = true
+    end
+  end
+  LAST_MENU = menu; UIDROPDOWNMENU_OPEN_MENU = frame; DropDownList1._shown = true
+end
+function CloseDropDownMenus() UIDROPDOWNMENU_OPEN_MENU = nil; DropDownList1._shown = false end
 function GetLocale() return "enUS" end
 STUB_FACTION = "Horde"
 function UnitFactionGroup() return STUB_FACTION end

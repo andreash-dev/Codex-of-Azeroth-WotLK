@@ -133,9 +133,12 @@ end
 local function BuildHeader(skins)
     local window = ui.window
     local header = CreateFrame("Frame", nil, window)
-    header:SetPoint("TOPLEFT", 1, -1)
-    header:SetPoint("TOPRIGHT", -1, -1)
-    header:SetHeight(48)
+    -- ElvUI's look: inset like the panels below it, so the window's see-through edge runs all
+    -- the way round, across the top too. The header still ends where the panels start (-49).
+    local inset = skins and header.SetTemplate and 7 or 1
+    header:SetPoint("TOPLEFT", inset, -inset)
+    header:SetPoint("TOPRIGHT", -inset, -inset)
+    header:SetHeight(49 - inset)
     if skins and header.SetTemplate then
         header:SetTemplate(nil, nil, true)
         header:SetBackdropColor(unpack(widgets.stockBackdrop))
@@ -150,7 +153,7 @@ local function BuildHeader(skins)
     end)
 
     window.favoritesTab = Button(header, "Favorites", 66, ui.headerControlHeight, ui.ToggleFavorites)
-    window.favoritesTab:SetPoint("LEFT", 14, 0)
+    window.favoritesTab:SetPoint("LEFT", 15 - inset, 0)
     window.lockoutsTab = Button(header, "Lockouts", 67, ui.headerControlHeight, ui.ToggleLockouts)
     window.lockoutsTab:SetPoint("LEFT", window.favoritesTab, "RIGHT", ui.headerTabGap, 0)
 
@@ -163,15 +166,30 @@ local function BuildHeader(skins)
     if skins and close.StripTextures then skins:HandleCloseButton(close) end
     close:SetScript("OnClick", journal.Hide)
 
-    -- Opens Esc > Interface > AddOns > Codex of Azeroth.
-    local options = Button(header, "", ui.headerControlHeight, ui.headerControlHeight, journal.OpenOptions)
-    options:SetPoint("RIGHT", close, "LEFT", -4, 0)
+    -- Opens Esc > Interface > AddOns > Codex of Azeroth: just the gear icon, no button behind it.
+    local options = CreateFrame("Button", nil, header)
+    -- The same size as the close button's red square, and centered on the same line.
+    options:SetSize(15, 15)
+    options:SetPoint("CENTER", close, "CENTER", -24, 0)
     options:SetFrameLevel(close:GetFrameLevel())
     local gear = options:CreateTexture(nil, "ARTWORK")
-    gear:SetPoint("TOPLEFT", 4, -4)
-    gear:SetPoint("BOTTOMRIGHT", -4, 4)
+    gear:SetAllPoints(options)
     gear:SetTexture("Interface\\Icons\\INV_Misc_Gear_01")
     gear:SetTexCoord(.08, .92, .08, .92)
+    if skins and options.SetTemplate then
+        -- ElvUI: the thin black border ElvUI draws around icons.
+        options:SetTemplate("Default")
+        gear:ClearAllPoints()
+        gear:SetPoint("TOPLEFT", 1, -1)
+        gear:SetPoint("BOTTOMRIGHT", -1, 1)
+    end
+    local hover = options:CreateTexture(nil, "HIGHLIGHT")
+    hover:SetAllPoints(gear)
+    hover:SetTexture("Interface\\Buttons\\ButtonHilight-Square")
+    hover:SetBlendMode("ADD")
+    options:SetScript("OnMouseDown", function() gear:SetVertexColor(.7, .7, .7) end)
+    options:SetScript("OnMouseUp", function() gear:SetVertexColor(1, 1, 1) end)
+    options:SetScript("OnClick", journal.OpenOptions)
     widgets.SetTooltip(options, "Options", "Window, minimap button, key binding, loot alert, map pins and set preview.")
     window.optionsButton = options
 
