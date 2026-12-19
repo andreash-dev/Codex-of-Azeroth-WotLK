@@ -183,8 +183,9 @@ local sortKeys = {
 }
 
 -- filters: category, section, slot, type, quality, minLevel, maxLevel, name, sort.
--- acceptsItem(summary) works as in journal.SearchLoot.
-function journal.AdvancedSearch(filters, limit, acceptsItem)
+-- acceptsItem(summary) works as in journal.SearchLoot. Returns the index positions of every
+-- match in order, and Entry(position), which builds a result entry only when it is needed.
+function journal.AdvancedMatches(filters, acceptsItem)
     local nameWords = {}
     for word in (filters.name or ""):lower():gmatch("%S+") do nameWords[#nameWords + 1] = word end
     local data, Entry, Summary = journal.SearchIndex()
@@ -207,6 +208,12 @@ function journal.AdvancedSearch(filters, limit, acceptsItem)
             return a < b
         end)
     end
+    return matches, Entry
+end
+
+-- Up to limit result entries and the full count.
+function journal.AdvancedSearch(filters, limit, acceptsItem)
+    local matches, Entry = journal.AdvancedMatches(filters, acceptsItem)
     local results = {}
     for position = 1, math.min(limit, #matches) do results[position] = Entry(matches[position]) end
     return results, #matches

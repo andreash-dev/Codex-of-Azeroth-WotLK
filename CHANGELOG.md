@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.9 (2026-12-19)
+- Advanced search lists every match instead of the first 500. A result's details are only built
+  when its row scrolls into view, so even all ~20,000 items stay quick and light on memory.
+
+## 0.19.8 (2026-12-18)
+- Long lists no longer lag: Advanced search (up to 500 results), search, Favorites and the loot
+  list only build frames for the rows in view and refill them while scrolling. Scrolling and
+  moving the window stay smooth with any number of results. Looks and works as before.
+
 ## 0.19.7 (2026-12-18)
 - ElvUI look: the window's see-through edge now runs across the top too; the header bar is inset
   like the panels below it.

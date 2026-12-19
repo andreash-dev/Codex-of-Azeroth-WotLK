@@ -10,14 +10,9 @@ local searchLimit = 150
 -- Opens the boss or vendor list that a result comes from and scrolls to the item.
 function ui.JumpToEntry(entry)
     ui.SelectInstance(entry.instance, entry.encounter, entry.modeIndex)
-    local list = ui.window.items
     for index, item in ipairs(ui.visibleLoot) do
         if item.id == entry.item.id then
-            local scroll = list.scroll
-            local row = list.rows[index]
-            local offset = row and row.rowOffset or (index - 1) * ui.lootRowHeight
-            if row and row.lootGroup and row.lootGroup:IsShown() then offset = offset - 20 end
-            scroll:SetVerticalScroll(math.max(0, math.min(offset, scroll:GetVerticalScrollRange())))
+            widgets.ScrollToEntry(ui.window.items, index)
             break
         end
     end
@@ -58,6 +53,11 @@ ShowLootSources = function(results, status)
     window.searchStatus:SetText(status)
     window.searchPanel:Show()
     GameTooltip:Hide()
+    -- Favorites show a heading per boss or vendor list.
+    local function StartsGroup(entry, index)
+        local previous = results[index - 1]
+        return favoritesOpen and (not previous or previous.instance ~= entry.instance or previous.encounter ~= entry.encounter)
+    end
     DrawRows(window.searchResults, results, ui.lootRowHeight, function(row, entry, index)
         -- Favorites show the difficulty (and whether it is saved) under a heading per boss.
         local saved = favoritesOpen and ui.savedModes[entry.instance]
@@ -73,12 +73,9 @@ ShowLootSources = function(results, status)
             end
         end
 
-        local previous = results[index - 1]
-        if favoritesOpen and (not previous or previous.instance ~= entry.instance or previous.encounter ~= entry.encounter) then
-            widgets.RowHeading(row, "favoriteGroup", FavoriteGroup(entry), 4, 3)
-            return 23
-        end
-        widgets.RowHeading(row, "favoriteGroup", nil)
+        widgets.RowHeading(row, "favoriteGroup", StartsGroup(entry, index) and FavoriteGroup(entry) or nil, 4, 3)
+    end, function(entry, index)
+        return StartsGroup(entry, index) and 23 or 0
     end)
 end
 
@@ -157,7 +154,7 @@ function ui.BuildSearch(header, skins, categorySelector, advancedButton)
     window.searchGearFilter:SetPoint("TOPLEFT", 631, -8)
     window.searchSlotFilter = ui.SlotFilter(panel)
     window.searchSlotFilter:SetPoint("TOPLEFT", 515, -9)
-    window.searchResults = widgets.Scroller(panel, "SearchResults", 10, -38, 806, 389)
+    window.searchResults = widgets.Scroller(panel, "SearchResults", 10, -38, 806, 389, true)
 
     box:SetScript("OnTextChanged", ui.RenderSearch)
     box:SetScript("OnEscapePressed", ui.CloseOverlay)

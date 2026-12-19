@@ -42,7 +42,11 @@ function Fake:GetWidth() return self._width or 100 end
 function Fake:SetSize(w, h) self._width, self._height = w, h end
 function Fake:GetSize() return self._width or 1002, self._height or 668 end
 function Fake:GetVerticalScroll() return self._vscroll or 0 end
-function Fake:SetVerticalScroll(v) self._vscroll = v end
+function Fake:SetVerticalScroll(v)
+  self._vscroll = v
+  local f = self._scripts.OnVerticalScroll
+  if f then f(self, v) end
+end
 function Fake:GetVerticalScrollRange() return 5000 end
 function Fake:SetFrameLevel(l) self._level = l end
 function Fake:GetFrameLevel() return self._level or 1 end

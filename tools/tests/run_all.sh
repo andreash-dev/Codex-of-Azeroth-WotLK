@@ -20,6 +20,7 @@ run "options (ElvUI look)" "$here/options_test.lua" "$root" elvui
 run "favorite loot alert" "$here/favorite_loot_test.lua" "$root/CodexOfAzeroth/"
 run "set preview" "$here/set_preview_test.lua" "$root"
 run "lazy loading" "$here/lazy_test.lua" "$root"
+run "virtual lists" "$here/virtual_list_test.lua" "$root"
 run "scenario Horde" "$here/scenario.lua" "$root" all Horde
 run "scenario Alliance" "$here/scenario.lua" "$root" all Alliance
 run "loot logic" "$here/../vendor-generator/test.lua" "$root" Horde

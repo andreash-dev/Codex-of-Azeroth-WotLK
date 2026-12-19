@@ -9,7 +9,6 @@ ui.advancedOpen = false
 -- Filters survive closing the panel, so opening a result and coming back keeps them.
 ui.advanced = {}
 local advanced = ui.advanced
-local resultLimit = 500
 
 local function OptionLabel(options, value)
     for _, option in ipairs(options) do
@@ -71,18 +70,15 @@ end
 
 function ui.RenderAdvanced()
     local window = ui.window
-    local results, count = journal.AdvancedSearch(advanced, resultLimit, ui.LootFilter())
-    local status
-    if count == 0 then
-        status = "No items match these filters."
-    elseif count > #results then
-        status = ("Showing %d of %d results. Add filters to narrow it down."):format(#results, count)
-    else
-        status = ("%d %s"):format(count, count == 1 and "result" or "results")
-    end
-    window.advancedStatus:SetText(status)
+    -- Every match is listed. The list only has rows for what is in view, and a result's entry
+    -- is built when its row first shows it.
+    local matches, Entry = journal.AdvancedMatches(advanced, ui.LootFilter())
+    local count = #matches
+    window.advancedStatus:SetText(count == 0 and "No items match these filters."
+        or ("%d %s"):format(count, count == 1 and "result" or "results"))
     GameTooltip:Hide()
-    widgets.DrawRows(window.advancedResults, results, ui.lootRowHeight, function(row, entry)
+    widgets.DrawRows(window.advancedResults, matches, ui.lootRowHeight, function(row, position)
+        local entry = Entry(position)
         ui.SetSourceRow(row, entry, entry.source)
         row.openResult = function()
             ui.CloseOverlay()
@@ -234,5 +230,5 @@ function ui.BuildAdvanced(skins)
 
     window.advancedStatus = Label(panel, "GameFontHighlightSmall")
     window.advancedStatus:SetPoint("TOPLEFT", 12, -106)
-    window.advancedResults = widgets.Scroller(panel, "AdvancedResults", 10, -124, 806, 303)
+    window.advancedResults = widgets.Scroller(panel, "AdvancedResults", 10, -124, 806, 303, true)
 end

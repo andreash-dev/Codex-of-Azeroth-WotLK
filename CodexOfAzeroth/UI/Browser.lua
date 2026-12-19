@@ -81,18 +81,23 @@ function ui.RenderLoot()
     local favoriteSource = ui.selectedEncounter and journal.FavoriteSource(ui.selectedInstance, ui.selectedEncounter)
     -- Sets in the list, from all items of the mode so that filters do not break a set up.
     local outfitOf = mode and journal.HasOutfits(ui.selectedInstance) and journal.OutfitsOf(mode.items, journal.EncounterName(ui.selectedEncounter)) or {}
+    -- Vendor lists keep AtlasLoot's section headers, such as set names or vendor locations.
+    local function StartsGroup(item, index)
+        local previous = visibleLoot[index - 1]
+        return item.group and item.group ~= "" and (not previous or previous.group ~= item.group)
+    end
     DrawRows(window.items, visibleLoot, ui.lootRowHeight, function(row, item, index)
         ui.SetLootRow(row, item, favoriteSource)
         row.outfit = outfitOf[item]
-        -- Vendor lists keep AtlasLoot's section headers, such as set names or vendor locations.
-        local previous = visibleLoot[index - 1]
-        if item.group and item.group ~= "" and (not previous or previous.group ~= item.group) then
+        if StartsGroup(item, index) then
             widgets.RowHeading(row, "lootGroup", item.group, 4, 3)
             ui.SetHeadingPreview(row, "lootGroup", outfitOf[item])
-            return 20
+        else
+            widgets.RowHeading(row, "lootGroup", nil)
+            ui.SetHeadingPreview(row, "lootGroup", nil)
         end
-        widgets.RowHeading(row, "lootGroup", nil)
-        ui.SetHeadingPreview(row, "lootGroup", nil)
+    end, function(item, index)
+        return StartsGroup(item, index) and 20 or 0
     end)
 end
 
@@ -520,7 +525,7 @@ function ui.BuildBrowser(skins)
 
     window.instances = widgets.Scroller(window, "Instances", 15, -95, 212, 370)
     window.encounters = widgets.Scroller(window, "Encounters", 253, -95, 234, 370)
-    window.items = widgets.Scroller(window, "Loot", 515, -146, 317, 319)
+    window.items = widgets.Scroller(window, "Loot", 515, -146, 317, 319, true)
 end
 
 -- The Normal/Heroic or 10/25 Normal/Heroic buttons above the loot list.
