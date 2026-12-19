@@ -78,17 +78,6 @@ until then.
 - `/codex config` opens the options. `/codex test` previews the favorite loot glow.
 - Left-click the minimap button to open the journal, Shift-right-click for the options.
 
-## Development
-
-The `tools/` folder holds the offline tests (Lua 5.1 with stubbed WoW API) and the scripts that
-generate the data files.
-
-```sh
-sh tools/tests/run_all.sh /path/to/Interface/AddOns/
-```
-
-See `tools/vendor-generator/README.md` and `tools/tactics/README.md` for how the data is built.
-
 ## Credits and license
 
 - Loot tables, vendor menus and set lists are derived from AtlasLoot Enhanced (GPL v2).

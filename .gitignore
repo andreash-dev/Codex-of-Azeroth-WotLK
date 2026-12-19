@@ -13,10 +13,14 @@ backups/
 WTF/
 SavedVariables/
 
-# Generator scratch output (AtlasLoot dumps, AzerothCore snapshots, JSON)
-tools/**/*.json
-tools/**/*.pkl
-tools/**/__pycache__/
+# Developer material (tests, data generators, scripts) stays local, not in the repo
+tools/
+tests/
+*.py
+*.sh
+__pycache__/
+*.json
+*.pkl
 
 # Editor and OS files
 .DS_Store
