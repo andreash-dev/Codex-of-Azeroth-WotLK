@@ -1,4 +1,4 @@
--- Long lists only build frames for the rows in view (Advanced search shows up to 500 results).
+-- Long lists only build frames for the rows in view (Advanced search lists every match).
 -- Usage: lua5.1 virtual_list_test.lua <AddOnsDir>
 dofile((arg[0]:match("^(.*)[/\\]") or ".") .. "/stubs.lua")
 local root = arg[1]
@@ -8,6 +8,7 @@ Fire("PLAYER_LOGIN"); Fire("PLAYER_ENTERING_WORLD")
 SlashCmdList.CODEXOFAZEROTH()
 local W = NAMED.CodexOfAzerothFrame
 local fails = 0
+local function T(f) return f._text or "" end
 local function Check(ok, what) if not ok then fails = fails + 1; print("FAIL " .. what) else print("ok   " .. what) end end
 
 local function Shown(list)
@@ -28,18 +29,19 @@ end
 
 W.advancedButton:Click()
 local list = W.advancedResults
-Check(list.virtual and #list.entries == 500, "advanced search has 500 results (" .. #(list.entries or {}) .. ")")
+Check(list.virtual and #list.entries > 3000, "advanced search lists every match (" .. #(list.entries or {}) .. ")")
+Check(T(W.advancedStatus) == #list.entries .. " results", "status counts them all: " .. T(W.advancedStatus))
 Check(#list.rows <= 12, "only the rows in view are built (" .. #list.rows .. " frames)")
 Check(Consistent(list) and Shown(list)[1].entryIndex == 1, "rows at the top show the first entries")
 
 local seen = {}
-for top = 0, list.totalHeight, 17 do
+for top = 0, list.totalHeight, 101 do
   list.scroll:SetVerticalScroll(top)
   if not Consistent(list) then Check(false, "rows consistent at scroll " .. top) break end
   for _, row in ipairs(Shown(list)) do seen[row.entryIndex] = true end
 end
 local all = true
-for i = 1, 500 do if not seen[i] then all = false end end
+for i = 1, #list.entries do if not seen[i] then all = false end end
 Check(all, "scrolling through the list shows every entry")
 Check(#list.rows <= 12, "scrolling builds no extra rows (" .. #list.rows .. " frames)")
 

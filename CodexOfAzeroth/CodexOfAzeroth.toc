@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: Codex of Azeroth
 ## Notes: Browse instance, emblem, PvP, reputation, crafting and set loot from the journal or world map.
-## Version: 0.19.8
+## Version: 0.19.9
 ## OptionalDeps: ElvUI
 ## SavedVariables: CodexOfAzerothDB
 
