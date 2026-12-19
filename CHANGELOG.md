@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 (2026-12-19)
+- First stable release. Every Classic, Burning Crusade and Wrath of the Lich King boss has loot,
+  drop chances and tactics, tested in game with both ElvUI and the default UI.
+- All three addon folders now carry the same version number (1.0.0).
+
 ## 0.19.9 (2026-12-19)
 - Advanced search lists every match instead of the first 500. A result's details are only built
   when its row scrolls into view, so even all ~20,000 items stay quick and light on memory.
