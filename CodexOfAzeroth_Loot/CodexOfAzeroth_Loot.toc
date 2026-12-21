@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: Codex of Azeroth - Loot
 ## Notes: Dungeon and raid loot, drop rates and boss tactics for Codex of Azeroth. Loaded when the journal opens.
-## Version: 1.0.0
+## Version: 1.1.0
 ## Dependencies: CodexOfAzeroth
 ## LoadOnDemand: 1
 

@@ -53,7 +53,8 @@ level, quality or item level (highest first).
 ![Advanced search](docs/screenshots/advanced-search.png)
 
 ### Favorites
-Star items to collect them per character, grouped by where they drop.
+Star items, or right-click them anywhere (also in search results), to collect them per character,
+grouped by where they drop.
 
 ![Favorites](docs/screenshots/favorites.png)
 
