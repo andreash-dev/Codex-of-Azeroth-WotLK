@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+- Right-click any item to add it to Favorites or remove it, the same as clicking its star. This
+  works straight from search results and Advanced search, so you no longer have to open the boss
+  first. Each result is saved for the boss or vendor shown on its row.
+- Item tooltips end with a hint that says whether right-click adds or removes the favorite.
+
 ## 1.0.0 (2026-12-19)
 - First stable release. Every Classic, Burning Crusade and Wrath of the Lich King boss has loot,
   drop chances and tactics, tested in game with both ElvUI and the default UI.

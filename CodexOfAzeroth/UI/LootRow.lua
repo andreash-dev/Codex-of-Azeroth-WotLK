@@ -179,10 +179,29 @@ local function ShowItemTooltip(row)
     UpdateItem(row)
     if item.spell then AddRecipeLines(item) end
     AddPriceLines(item)
+    if row.favoriteSource then
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine(journal.IsFavorite(item.id, row.favoriteSource) and "Right-click: remove from Favorites"
+            or "Right-click: add to Favorites", .5, .8, 1)
+    end
     GameTooltip:Show()
 end
 
-local function ClickItem(row)
+-- Right-click adds the item to Favorites or removes it, the same as clicking its star.
+local function ToggleRowFavorite(row)
+    journal.ToggleFavorite(row.item.id, row.favoriteSource)
+    ui.RefreshFavorites()
+end
+
+local function ClickItem(row, mouseButton)
+    if mouseButton == "RightButton" then
+        if row.item and row.favoriteSource then
+            ToggleRowFavorite(row)
+            -- Redraw the tooltip so its hint matches; in Favorites the row may now hold another item.
+            if row:IsShown() and row.item and MouseIsOver(row) then row:GetScript("OnEnter")(row) end
+        end
+        return
+    end
     if not row.link then UpdateItem(row) end
     if row.link and IsModifiedClick("CHATLINK") then
         if ChatEdit_InsertLink then
@@ -207,10 +226,7 @@ local function FavoriteButton(row)
     button.star:SetSize(15, 15)
     button.star:SetPoint("CENTER")
     button.star:SetTexture(widgets.favoriteStar)
-    button:SetScript("OnClick", function()
-        journal.ToggleFavorite(row.item.id, row.favoriteSource)
-        ui.RefreshFavorites()
-    end)
+    button:SetScript("OnClick", function() ToggleRowFavorite(row) end)
     button:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         local favorite = journal.IsFavorite(row.item.id, row.favoriteSource)
@@ -242,6 +258,7 @@ local function BuildItemRow(row)
         GameTooltip:Hide()
         ui.HideSetPreview()
     end)
+    row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     row:SetScript("OnClick", ClickItem)
 end
 
