@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-29)
+- The Wrath arena sets that emblems can buy are now listed under Emblems too, below a small
+  "PvP Sets" divider and with the emblem price on each row: Relentless for Frost, Furious for
+  Triumph, Deadly for Conquest, Hateful for Valor and Savage for Heroism. They are still under PvP
+  with their honor and arena prices.
+
 ## 1.1.0 (2026-12-21)
 - Right-click any item to add it to Favorites or remove it, the same as clicking its star. This
   works straight from search results and Advanced search, so you no longer have to open the boss

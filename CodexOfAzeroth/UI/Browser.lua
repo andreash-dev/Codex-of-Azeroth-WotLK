@@ -332,6 +332,24 @@ function ui.UpdateEncounterFavorites()
     end
 end
 
+-- A thin line with a title above an encounter that starts a new part of the list, such as the PvP
+-- sets of an emblem vendor. Returns the extra space the row needs.
+local function SetEncounterDivider(row, title)
+    widgets.RowHeading(row, "divider", title, 5, 4)
+    if title and not row.dividerLine then
+        local line = row:CreateTexture(nil, "ARTWORK")
+        line:SetTexture(1, .82, 0, .35)
+        line:SetHeight(1)
+        line:SetPoint("BOTTOMLEFT", row, "TOPLEFT", 5, 21)
+        line:SetPoint("BOTTOMRIGHT", row, "TOPRIGHT", -5, 21)
+        row.dividerLine = line
+    end
+    if row.dividerLine then
+        if title then row.dividerLine:Show() else row.dividerLine:Hide() end
+    end
+    return title and 28 or 0
+end
+
 -- Shows an instance and one of its encounters (the first by default). automaticMode picks the
 -- difficulty, such as the one of the instance the player is in.
 function ui.SelectInstance(instance, encounter, automaticMode)
@@ -359,6 +377,7 @@ function ui.SelectInstance(instance, encounter, automaticMode)
             row:SetScript("OnEnter", nil)
             row:SetScript("OnLeave", nil)
         end
+        return SetEncounterDivider(row, type(entry) == "table" and entry.divider)
     end)
     ui.UpdateEncounterFavorites()
     if not sameInstance then window.encounters.scroll:SetVerticalScroll(0) end
