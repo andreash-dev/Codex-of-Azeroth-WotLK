@@ -6,7 +6,7 @@ local _, journal = ...
 --   { "Key", first = 1, last = 6 }           part of a combined table, cut at its headers
 --   { "Key", faction = true }                Key_A/_H tables for each raid size and difficulty
 --   { "Key", sides = true, title = ... }     vendor list with Key_A and Key_H versions
--- and may carry title, icon and unclassified (all loot in one list).
+-- and may carry title, icon, unclassified (all loot in one list) and divider (a title above it in the list).
 
 -- The AtlasLoot table keys of an encounter for the selected character's faction.
 local function Keys(encounter)
